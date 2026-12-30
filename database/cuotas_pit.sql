@@ -32,10 +32,18 @@ CREATE TABLE IF NOT EXISTS cuotas_pit_indices (
   PRIMARY KEY (anio, mes)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+CREATE TABLE IF NOT EXISTS cuotas_pit_real (
+  anio SMALLINT NOT NULL,
+  mes TINYINT NOT NULL,
+  monto DECIMAL(16,2) NOT NULL,
+  PRIMARY KEY (anio, mes)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 START TRANSACTION;
 DELETE FROM cuotas_pit_clientes WHERE anio = 2026;
 DELETE FROM cuotas_pit_cuotas WHERE anio = 2026;
 DELETE FROM cuotas_pit_indices WHERE anio = 2026;
+DELETE FROM cuotas_pit_real WHERE anio = 2026;
 
 INSERT INTO cuotas_pit_clientes (anio, orden, cliente, estado, cuotas_total, cuotas_liquidadas, cuotas_pagadas, cuotas_impagas, nota) VALUES
 (2026, 1, 'Acumuladores Arcle S.R.L', 'TERMINADO', 60, 60, 60, 0, NULL),
@@ -449,4 +457,14 @@ INSERT INTO cuotas_pit_indices (anio, mes, indice) VALUES
 (2026, 10, 1.025),
 (2026, 11, 1.015),
 (2026, 12, 1.017);
+INSERT INTO cuotas_pit_real (anio, mes, monto) VALUES
+(2026, 1, 22132506.18),
+(2026, 2, 21644946.78),
+(2026, 3, 23061762.36),
+(2026, 4, 21840496.56),
+(2026, 5, 21900947.01),
+(2026, 6, 19449428.58),
+(2026, 7, 21858955.63),
+(2026, 8, 17855559.14),
+(2026, 9, 18008749.68);
 COMMIT;

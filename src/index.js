@@ -91,6 +91,7 @@ app.use('/home', require('./routes/home'))
 app.use('/pit', require('./routes/pitLotes'))
 app.use('/devengadopit', require('./routes/devengadoPit'))
 app.use('/cuotaspit', require('./routes/cuotasPit'))
+app.use('/gastosdevengados', require('./routes/gastosDevengados'))
 
 
 

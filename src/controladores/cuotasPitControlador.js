@@ -58,10 +58,15 @@ const cuotasPit = async (req, res) => {
         const indices = {}
         for (const i of indicesDb) indices[i.mes] = parseFloat(i.indice)
 
-        res.json({ anio, sinDatos: clientes.length === 0, clientes, indices, ultimoPago })
+        // Flujo de cobranzas REAL de cada mes (lo que de verdad se cobró, cargado a mano en el Excel de control).
+        const realDb = await pool.query('SELECT mes, monto FROM cuotas_pit_real WHERE anio = ? ORDER BY mes', [anio])
+        const cobranzaReal = {}
+        for (const q of realDb) cobranzaReal[q.mes] = parseFloat(q.monto) || 0
+
+        res.json({ anio, sinDatos: clientes.length === 0, clientes, indices, cobranzaReal, ultimoPago })
     } catch (err) {
         // Tablas todavía no creadas: se avisa a la pantalla en vez de romper.
-        if (err && err.code === 'ER_NO_SUCH_TABLE') return res.json({ anio: parseInt(req.params.anio, 10), sinDatos: true, clientes: [], indices: {}, ultimoPago: null })
+        if (err && err.code === 'ER_NO_SUCH_TABLE') return res.json({ anio: parseInt(req.params.anio, 10), sinDatos: true, clientes: [], indices: {}, cobranzaReal: {}, ultimoPago: null })
         console.error('Error en cuotasPit:', err)
         res.status(500).json({ error: 'Error al obtener las cuotas del PIT' })
     }
